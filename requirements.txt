@@ -1,9 +1,5 @@
 streamlit
-numpy
 pandas
-matplotlib
-seaborn
+numpy
 scikit-learn
-gensim
-pyvi
-beautifulsoup4
+Pillow
