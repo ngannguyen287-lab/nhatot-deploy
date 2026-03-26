@@ -72,10 +72,12 @@ elif choice == "Dự đoán & Kiểm tra":
         st.success("### Kết quả phân tích")
         if st.button("Kiểm tra ngay"):
             # Kiểm tra tiêu đề
-            match = re.search(r'quận\s+(\d+)', tieu_de.lower())
-            f_num = match.group(1) if match else None
-            if f_num and f_num not in q_name:
-                st.error(f"🚨 Sai khớp địa điểm!")
+            match = re.search(r'quận\s+([\w\s]+)', tieu_de.lower())
+            if match:
+                f_text = match.group(1).strip()
+                # Kiểm tra xem tên quận trong tiêu đề có nằm trong tên quận đã chọn không
+                if f_text not in q_name.lower():
+                    st.error(f"🚨 Sai khớp địa điểm! Tiêu đề nhắc đến '{f_text}' nhưng bạn chọn {q_name}")
 
             # Chuẩn bị data
             q_map = {"Bình Thạnh": 0, "Gò Vấp": 1, "Phú Nhuận": 2}
